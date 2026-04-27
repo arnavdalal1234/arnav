@@ -1,0 +1,202 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html>
+<head>
+  <title>for you 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-weight: bold;
+    }
+
+    /* 🎁 Gift box */
+    .gift {
+      width: 150px;
+      height: 150px;
+      background: #ff4d88;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gift:before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .gift:after {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 100%;
+      background: white;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .photo {
+      width: 250px;
+      border-radius: 20px;
+      display: none;
+      margin-top: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+    }
+
+    .letter {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    #overlay {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      top: 0;
+      left: 0;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 🎁 -->
+<div class="page active" id="page1">
+  <h1>HELLO BHONDU SINGH</h1>
+  <div class="gift" onclick="openGift()"></div>
+  <img src="photo.jpg" class="photo" id="photo">
+  <button class="btn" id="next1" onclick="nextPage(2)" style="display:none;">next ➡️</button>
+</div>
+
+<!-- PAGE 2 💌 -->
+<div class="page" id="page2">
+  <div class="letter">
+    Bhodnu Singh,<br><br>
+
+    you’re honestly thoda sa awesome, ridiculously beautiful, and also very very mean (which I’m still trying to deal with 😒).  
+    But I genuinely like spending time with you… so here I am writing this because I somehow lost the letter I had written for you.  
+    Had to recreate it, couldn’t just let it disappear like that.<br><br>
+
+    so… yeah 😳
+  </div>
+
+  <button class="btn" onclick="nextPage(3)">next ➡️</button>
+</div>
+
+<!-- PAGE 3 😈 -->
+<div class="page" id="page3">
+  <h1>will you go out with me tomorrow? 😳</h1>
+
+  <button class="btn" onclick="yesClick()">fuck yess 😌</button>
+  <button class="btn no" id="noBtn">sorry i'm busy 🙄</button>
+</div>
+
+<div id="overlay"></div>
+<div id="popup">
+  <p id="text"></p>
+  <button onclick="closePopup()">ok 💖</button>
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("photo").style.display = "block";
+  document.getElementById("next1").style.display = "inline-block";
+}
+
+function nextPage(pageNum) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + pageNum).classList.add("active");
+}
+
+function showPopup(msg) {
+  document.getElementById("text").innerText = msg;
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("overlay").style.display = "none";
+}
+
+function yesClick() {
+  showPopup("I KNEW IT 😭💖 see you tomorrow 🌷");
+}
+
+// 😈 NO BUTTON CHAOS
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  showPopup("use your brain a little harder 😒");
+});
+</script>
+
+</body>
+</html></pre>
+        </body>
+    </html>
